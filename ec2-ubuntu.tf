@@ -34,6 +34,18 @@ resource "aws_instance" "web" {
 
   iam_instance_profile   = aws_iam_instance_profile.ec2_ecr.name
 
+  root_block_device {
+    volume_size           = var.root_volume_size # GiB
+    volume_type           = "gp3"
+    delete_on_termination = true
+  }
+
+  # The AMI data source uses most_recent = true; without this, a newer Ubuntu
+  # image being published would force Terraform to destroy and recreate the server.
+  lifecycle {
+    ignore_changes = [ami]
+  }
+
   tags = {
     Name = "${var.project_name}-dev-web"
   }

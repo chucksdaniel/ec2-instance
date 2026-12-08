@@ -22,6 +22,12 @@ variable "instance_type" {
   default = "t3.medium"
 }
 
+variable "root_volume_size" {
+  description = "Root EBS volume size in GiB"
+  type        = number
+  default     = 60
+}
+
 # variable "key_name" {
 #   description = "Existing EC2 key pair name for SSH access"
 #   type        = string
