@@ -46,7 +46,7 @@ Use a `project_name` that is unique in the AWS account. IAM role names are accou
 | Variable | Default | Description |
 |---|---|---|
 | `region` | `eu-west-1` | AWS region |
-| `project_name` | `staff-pilot-app` | Prefix for resource names. Always set this for your app |
+| `project_name` | `app-name` | Prefix for resource names. Always set this for your app |
 | `vpc_cidr` | `10.2.0.0/16` | VPC address range |
 | `public_subnet_cidr` | `10.2.1.0/24` | Public subnet |
 | `private_subnet_cidr` | `10.2.2.0/24` | Private subnet |
